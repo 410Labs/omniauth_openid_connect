@@ -188,7 +188,6 @@ module OmniAuth
         resource = "#{ client_options.scheme }://#{ client_options.host }"
         resource = "#{ resource }:#{ client_options.port }" if client_options.port
         jwks_url = "#{ resource }#{ client_options.jwks_uri }"
-        puts "jwks_url: ", jwks_url
         @fetch_key ||= parse_jwk_key(::OpenIDConnect.http_client.get_content(jwks_url))
       end
 
